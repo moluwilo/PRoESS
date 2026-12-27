@@ -1,50 +1,35 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
+import { useRef, useState } from "react";
+import { version } from "../package.json";
+import mark from "./assets/proess.svg";
+import { Workspace } from "./workspace/Workspace";
 import "./App.css";
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+  const about = useRef<HTMLDialogElement>(null);
+  const [theme, setTheme] = useState<"dark" | "light">();
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
+  function toggleTheme() {
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = theme ? theme === "dark" : systemDark;
+    setTheme(dark ? "light" : "dark");
   }
 
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
-
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
-
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
+    <div className="app" style={{ colorScheme: theme }}>
+      <Workspace onAbout={() => about.current?.showModal()} onTheme={toggleTheme} />
+      <dialog ref={about} aria-labelledby="brand-title">
+        <div className="welcome">
+          <div className="identity">
+            <img className="brand-mark" src={mark} alt="" />
+            <h1 id="brand-title">PRoESS</h1>
+            <p className="tagline">Design beyond the screen.</p>
+            <p className="description">A print-first creative environment.</p>
+            <button onClick={() => about.current?.close()}>Back to workspace</button>
+          </div>
+          <footer className="version">v{version}</footer>
+        </div>
+      </dialog>
+    </div>
   );
 }
 
