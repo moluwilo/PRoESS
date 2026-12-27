@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="1024" height="1024">
+  <defs>
+    <path id="plate" fill-rule="evenodd" d="M43 30h43a36 36 0 0 1 0 72H71v24H43z M71 51v30h14a15 15 0 0 0 0-30z"/>
+  </defs>
+  <rect x="13" y="13" width="134" height="134" rx="30" fill="#faf9f6"/>
+  <use xlink:href="#plate" x="-6" y="-3" fill="#11b8f4"/>
+  <use xlink:href="#plate" x="6" y="-3" fill="#fa2489" style="mix-blend-mode: multiply"/>
+  <use xlink:href="#plate" y="6" fill="#ffdb27" style="mix-blend-mode: multiply"/>
+</svg>
